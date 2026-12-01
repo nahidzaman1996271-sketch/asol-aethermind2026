@@ -9,9 +9,9 @@ export default function Pricing() {
   const pick = usePick()
 
   const flows = [
-    { from: t('Dealers', 'বিক্রেতা'), what: t('Monthly verified listing', 'মাসিক যাচাইকৃত তালিকাভুক্তি'), share: '45%' },
-    { from: t('Input companies', 'উপকরণ কোম্পানি'), what: t('Referral commission + pack codes', 'রেফারেল কমিশন + প্যাক কোড'), share: '40%' },
-    { from: t('NGOs / MFIs', 'এনজিও / এমএফআই'), what: t('Per-farmer programme seats', 'কৃষকপ্রতি প্রকল্প সিট'), share: '15%' },
+    { from: t('Dealers', 'বিক্রেতা'), what: t('Monthly verified listing', 'মাসিক যাচাইকৃত তালিকাভুক্তি'), share: '47%' },
+    { from: t('Input companies', 'উপকরণ কোম্পানি'), what: t('Referral commission + pack codes', 'রেফারেল কমিশন + প্যাক কোড'), share: '41%' },
+    { from: t('NGOs / MFIs', 'এনজিও / এমএফআই'), what: t('Per-farmer programme seats', 'কৃষকপ্রতি প্রকল্প সিট'), share: '12%' },
   ]
 
   return (
