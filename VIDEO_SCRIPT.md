@@ -1,7 +1,7 @@
 # Asol · আসল: 3-minute video script
 
 **Team Candy Crush (AM26-0206)**: Nahid Ibn Zaman, Farhan Ishraq Ifti
-**Live prototype:** https://asol-bd.vercel.app · **Length:** 3:00 · **Spoken words:** 363 (limit 420)
+**Live prototype:** https://asol-bd.vercel.app · **Length:** 3:00 · **Spoken words:** 379 (limit 420)
 
 **How to record**
 - Use a screen recorder (e.g. OBS, or Xbox Game Bar with `Win + Alt + R`) with your voice-over.
@@ -59,10 +59,10 @@
 **🖥 SHOW:** Click **Plans** to show the pricing page (the four plans, then the revenue mix). Cut to deck slide 6 (architecture diagram).
 
 **🎙 SAY:**
-> Farmers never pay. Dealers pay four hundred ninety-nine taka a month to be verified, because we send them customers. Input companies pay for pack codes and referrals, and NGOs pay per farmer.
+> Farmers never pay. Dealers pay four hundred ninety-nine taka a month to be verified, because we send them customers: about eight hundred sixty taka of extra profit a month, more than the fee. Input companies pay for pack codes and referrals, and NGOs pay per farmer.
 > In Round 3, an image model and a decision layer that uses weather and crop stage will power the doctor, and a verification engine will score every scan for fraud.
 
-*(Section total: 229 words)*
+*(Section total: 245 words)*
 
 ---
 
