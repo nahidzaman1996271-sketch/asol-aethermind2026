@@ -1,0 +1,161 @@
+# Asol · আসল
+
+**Verified farm inputs + a free crop doctor for Bangladeshi farmers.**
+
+> *Asol* (আসল) means **"genuine"** in Bangla.
+
+**Live demo:** https://asol-bd.vercel.app &nbsp;·&nbsp; **Team:** Candy Crush (AM26-0206) &nbsp;·&nbsp; **Event:** Aethermind 2026, BUCC &nbsp;·&nbsp; **Category:** Agriculture / Agritech
+
+> **Round 1 build: static frontend mockup only.** There is no backend, no database, no AI/ML code and no API calls in this repository. Every dealer, brand, batch code, farmer and result in the app is hard-coded, fictional mock data (see [`src/data/mock.js`](src/data/mock.js)). Screens that show "AI" output carry a **"Demo · mock output"** label.
+
+![Asol landing page](docs/screenshots/01-landing.png)
+
+---
+
+## The problem
+
+A farmer's crop gets sick. They walk to the village input shop and buy whatever the shopkeeper suggests. Two things often go wrong:
+
+1. **Wrong product.** The disease is misdiagnosed, so the wrong chemical is sprayed, at the wrong time.
+2. **Fake or substandard product.** The pack looks real but is counterfeit, adulterated or unregistered, so it does nothing at all.
+
+The farmer loses the money and the harvest, and the honest dealer down the road loses a customer.
+
+| Fact | Source |
+|---|---|
+| Agriculture employs **45.33%** of Bangladesh's workforce (2022). | BBS Labour Force Survey 2022, via [The Daily Star](https://www.thedailystar.net/node/3283936) |
+| Bangladesh's pesticide market is estimated at about **Tk 15,000 crore** a year. Around **40,000–45,000 tonnes** of pesticides are imported a year. | [Daily Observer, 30 Jul 2026](https://observerbd.com/news/585587) |
+| About **90,000–100,000** registered agro-input dealers exist, and a dealer certification scheme is still being developed. | [CABI PlantwisePlus, 2024](https://blog.plantwise.org/2024/05/27/plantwiseplus-develops-agro-input-dealer-training-scheme/) |
+| Officials, researchers and industry say counterfeit and adulterated inputs are reducing productivity. The 2026 "Say No to Counterfeit and Fake Agricultural Inputs" roundtable called for stricter monitoring. | [The Financial Express, Aug 2026](https://thefinancialexpress.com.bd/trade/say-no-to-illicit-roundtable-calls-for-stricter-monitoring-to-prevent-counterfeit-agricultural-inputs) |
+
+There is **no national dataset on how many inputs sold are fake**. That gap is part of the problem, and the scan data Asol collects would help fill it.
+
+## Our solution
+
+Asol is a Bangla-first mobile app built around a **verified-dealer network**:
+
+| For | What they get | Who pays |
+|---|---|---|
+| **Farmers** | A free leaf-photo **crop doctor** (diagnosis, severity, what to do, the right active ingredient, the best spray time). A **pack-code check** before paying. Alerts about fake batches nearby. | Free, always |
+| **Input dealers** | A green **"Verified" badge**, farmers referred after each diagnosis, a stock ledger and demand alerts. | ৳499 / month |
+| **Input companies** | Unique scannable codes on packs, **counterfeit hotspot** reports and referred sales. | 5% referral commission + ৳0.50 per coded pack |
+| **NGOs / MFIs** | A field-officer dashboard and per-farmer yield and input-spend reports. | ৳300 / farmer / year |
+
+The leaf scan is the free hook that brings farmers in. The verified network is the differentiator and the main source of revenue.
+
+## Screens in this prototype
+
+| # | Screen | Route |
+|---|---|---|
+| 1 | Landing page | `/#/` |
+| 2 | Onboarding: role → phone/OTP (mock) → farm details and language | `/#/login` |
+| 3 | Farmer dashboard: alerts, weather, spray window, verified dealers, outbreak map | `/#/app` |
+| 4 | **Crop doctor**: leaf scan → diagnosis → steps → genuine products nearby | `/#/app/scan` (`?show=result` jumps to the result) |
+| 5 | **Verify pack**: genuine vs. suspect result, with a report button | `/#/app/verify` (`?show=genuine` or `?show=suspect`) |
+| 6 | Pricing and business model | `/#/pricing` |
+
+Every screen has an **English / বাংলা** toggle.
+
+| Dashboard | Crop doctor |
+|---|---|
+| ![Dashboard](docs/screenshots/03-dashboard.png) | ![Leaf scan result](docs/screenshots/04-leaf-scan.png) |
+| **Verify: suspect pack** | **Pricing** |
+| ![Verify suspect](docs/screenshots/05-verify-suspect.png) | ![Pricing](docs/screenshots/06-pricing.png) |
+| **Onboarding** | **Mobile** |
+| ![Onboarding](docs/screenshots/02-onboarding.png) | <img src="docs/screenshots/07-mobile-dashboard.png" width="260" alt="Mobile dashboard"> |
+
+## UN SDG alignment
+
+- **Primary: SDG Target 2.3.** By 2030, double the agricultural productivity and incomes of small-scale food producers.
+  - Indicator 2.3.1: volume of production per labour unit.
+  - Indicator 2.3.2: average income of small-scale food producers.
+- **Secondary: SDG Target 12.4.** Environmentally sound management of chemicals, and less release of them to soil and water. Fewer wrong or unnecessary sprays means less chemical in fields and rivers.
+
+**What we will measure in the pilot:**
+- Yield per bigha against a control group.
+- Input spend per season.
+- Share of purchases that are verified-genuine.
+- Number of wrong-product sprays avoided.
+- Suspect packs reported.
+- Dealer income.
+
+## Tech stack (Round 1)
+
+- React 19 + Vite 8 (static single-page app, `HashRouter` so every screen works as plain static files)
+- Tailwind CSS 4
+- lucide-react icons
+- Self-hosted fonts: Inter and Hind Siliguri (Bangla), via Fontsource
+- Hosted on Vercel as static files
+
+### Run locally
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # outputs static files to dist/
+```
+
+## Planned Round 3 architecture (described only; not built yet)
+
+None of the following exists in this repository yet. It will be built after the Round 1 restriction ends.
+
+1. **Mobile client.** This React UI becomes an installable PWA that works offline first. Scans are queued without a connection and synced later. A voice/IVR channel will serve farmers who have basic phones.
+2. **API layer.** A stateless REST API handles auth (phone OTP), farmers, dealers, products, scans and reports.
+3. **Pack verification service.** Input companies upload batch lists. Each pack gets a unique, single-use code under a scratch panel. On each scan, the service:
+   - checks the code against the batch list and the official pesticide registration list;
+   - counts **how many times and where** the code has been scanned before;
+   - flags codes scanned many times, in impossible locations, or from expired batches.
+
+   This is rule-based logic plus anomaly scoring, not a chatbot.
+4. **Crop-doctor model (the real AI logic).**
+   - An image classifier, fine-tuned on Bangladeshi rice, potato, jute and vegetable diseases, returns disease probabilities and an estimated lesion area (severity).
+   - A **decision layer** turns that into advice. It combines the diagnosis with crop stage, local weather forecasts (rain or wind in the next 24 h decides the spray window) and the national recommendations for the right active ingredient. It then matches the ingredient to **in-stock products at verified dealers nearby**.
+   - Low-confidence results go to a human agronomist (an extension officer) for review.
+5. **Outbreak and counterfeit intelligence.** Scan and report data, made anonymous and grouped by upazila, feeds disease-outbreak heatmaps and counterfeit-hotspot maps. These are sold as aggregate reports to input companies and shared free with the extension department (DAE).
+6. **Data and privacy.**
+   - Farmers' phone numbers and locations are never sold.
+   - Companies only see aggregated data.
+   - Dealers only see referrals that farmers choose to share.
+
+## AI tools used
+
+| Tool | What it was used for |
+|---|---|
+| **Claude Code** (Anthropic, Claude Opus 5.5 model) | Idea research and web searches for statistics; writing the React/Tailwind frontend code; drafting the English and Bangla UI copy; drawing the SVG leaf illustration and logo; writing this README, the pitch deck and the video script. |
+
+All AI-assisted output was reviewed by the team. The team should add any other AI tool it used to this table before submitting.
+
+**AI-generated images:**
+- The rice-leaf illustration on the Crop doctor screen and the Asol logo/favicon are SVG graphics written by Claude Code. The leaf illustration is labelled **"AI-generated illustration"** inside the app.
+- There are no photos or other generated images.
+
+## External libraries and open-source tools
+
+| Library / tool | License | Use |
+|---|---|---|
+| [React](https://react.dev) and React DOM | MIT | UI |
+| [React Router](https://reactrouter.com) | MIT | Screen routing |
+| [Vite](https://vite.dev) and @vitejs/plugin-react | MIT | Build tool |
+| [Tailwind CSS](https://tailwindcss.com) and @tailwindcss/vite | MIT | Styling |
+| [lucide-react](https://lucide.dev) | ISC | Icons |
+| [Fontsource](https://fontsource.org): Inter, Hind Siliguri | SIL OFL 1.1 | Self-hosted fonts |
+| [oxlint](https://oxc.rs) | MIT | Linting |
+| [Vercel](https://vercel.com) and Vercel CLI | — | Static hosting |
+| Microsoft Edge (headless) | — | README screenshots and the deck PDF export |
+
+## Team: Candy Crush (AM26-0206)
+
+| Name | Role |
+|---|---|
+| Nahid Ibn Zaman | Team member |
+| Farhan Ishraq Ifti | Team member |
+
+## Submission materials
+
+- Live prototype: https://asol-bd.vercel.app
+- Pitch deck: [`CandyCrush_Aethermind2026_Deck.pdf`](CandyCrush_Aethermind2026_Deck.pdf)
+- Video script: [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md)
+
+## License
+
+[MIT](LICENSE) © 2026 Team Candy Crush
