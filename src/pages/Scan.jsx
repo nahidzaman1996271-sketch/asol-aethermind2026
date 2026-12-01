@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Camera, ImagePlus, RotateCcw, ShieldCheck, MapPin, Clock, CheckCircle2, Mic } from 'lucide-react'
 import { Card, MockBadge, Pill, useNum } from '../components/ui.jsx'
 import { useT, usePick } from '../lib/lang.jsx'
@@ -44,7 +44,9 @@ export default function Scan() {
   const t = useT()
   const pick = usePick()
   const num = useNum()
-  const [stage, setStage] = useState('idle') // idle | scanning | done
+  const [params] = useSearchParams()
+  // ?show=result opens straight on the demo result (handy for screenshots and the video)
+  const [stage, setStage] = useState(params.get('show') === 'result' ? 'done' : 'idle') // idle | scanning | done
 
   const run = () => {
     setStage('scanning')

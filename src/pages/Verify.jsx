@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { QrCode, ShieldCheck, ShieldAlert, Keyboard, Flag, MapPin, Store, Loader2 } from 'lucide-react'
 import { Card, MockBadge, useNum } from '../components/ui.jsx'
 import { useT, usePick } from '../lib/lang.jsx'
@@ -17,8 +18,11 @@ export default function Verify() {
   const t = useT()
   const pick = usePick()
   const num = useNum()
-  const [code, setCode] = useState('')
-  const [state, setState] = useState('idle') // idle | checking | genuine | suspect
+  const [params] = useSearchParams()
+  // ?show=genuine or ?show=suspect opens straight on that demo result
+  const preset = ['genuine', 'suspect'].includes(params.get('show')) ? params.get('show') : null
+  const [code, setCode] = useState(preset ? verifyExamples[preset].code : '')
+  const [state, setState] = useState(preset || 'idle') // idle | checking | genuine | suspect
   const [reported, setReported] = useState(false)
 
   const check = (which) => {
