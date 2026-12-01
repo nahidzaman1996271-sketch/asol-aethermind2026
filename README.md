@@ -180,7 +180,7 @@ The two CC BY-SA photos (as modified here) are shared under the same CC BY-SA li
 |---|---|
 | Team code | **AM26-0206** |
 | Git tag | [`round1-submission`](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/tree/round1-submission) |
-| Last content commit before the tag | [`765350b`](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/commit/765350b) ("Caption the home-page pack card as an example of a fake-pack scan") |
+| Last content commit before the tag | [`e68e2c9`](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/commit/e68e2c9) ("Add dealer profit line to the business model part of the video script") |
 | Full history | [All commits](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/commits/main) |
 
 The `round1-submission` tag marks the exact commit submitted for Round 1. It contains only the static frontend and documentation. Any commits after this tag were made later.
