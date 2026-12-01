@@ -177,7 +177,7 @@ The two CC BY-SA photos (as modified here) are shared under the same CC BY-SA li
 |---|---|
 | Team code | **AM26-0206** |
 | Git tag | [`round1-submission`](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/tree/round1-submission) |
-| Last content commit before the tag | [`cc4a982`](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/commit/cc4a982) ("Restyle UI to a quieter, deliberate look and use real photos") |
+| Last content commit before the tag | [`cf21eb6`](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/commit/cf21eb6) ("Restyle pitch deck to match the new Asol look") |
 | Full history | [All commits](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/commits/main) |
 
 The `round1-submission` tag marks the exact commit submitted for Round 1. It contains only the static frontend and documentation. Any commits after this tag were made later.
