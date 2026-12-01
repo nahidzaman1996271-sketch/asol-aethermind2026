@@ -1,30 +1,32 @@
 import { Link } from 'react-router-dom'
-import { FlaskConical } from 'lucide-react'
 import { useLang, useT } from '../lib/lang.jsx'
 
-export function Logo({ light = false, className = '' }) {
+/** Flat mark: a seed-head inside a seal. One colour, no gradient. */
+export function Mark({ className = 'h-6 w-6' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="var(--color-moss)" />
+      <path d="M12 18V9" stroke="var(--color-card)" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M12 12c-2.6 0-4-1.8-4-4.2 2.4 0 4 1.4 4 4.2zM12 10.4c0-2.4 1.5-4 4-4 0 2.6-1.5 4-4 4z" fill="var(--color-card)" />
+    </svg>
+  )
+}
+
+export function Logo({ className = '' }) {
   return (
     <Link to="/" className={`flex items-center gap-2 ${className}`} aria-label="Asol home">
-      <svg viewBox="0 0 64 64" className="h-8 w-8 shrink-0" aria-hidden="true">
-        <rect width="64" height="64" rx="16" fill={light ? '#fef3c7' : '#14532d'} />
-        <path d="M32 50V26" stroke={light ? '#14532d' : '#fef3c7'} strokeWidth="4" strokeLinecap="round" />
-        <path d="M32 34c-10 0-15-7-15-16 9 0 15 5 15 16z" fill="#86efac" />
-        <path d="M32 28c0-9 6-15 16-15 0 10-6 15-16 15z" fill="#fbbf24" />
-        <circle cx="46" cy="46" r="9" fill="#fbbf24" />
-        <path d="m42 46 3 3 5-6" stroke="#14532d" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <span className={`text-lg font-extrabold tracking-tight ${light ? 'text-white' : 'text-leaf-900'}`}>
-        Asol <span className="bn font-semibold text-haldi-500">আসল</span>
+      <Mark />
+      <span className="text-[17px] font-semibold leading-none text-fg">
+        Asol <span className="bn font-medium text-fg2">আসল</span>
       </span>
     </Link>
   )
 }
 
-export function LangToggle({ dark = false }) {
+export function LangToggle() {
   const { lang, setLang } = useLang()
-  const base = dark ? 'bg-white/10 text-white' : 'bg-leaf-100 text-leaf-900'
   return (
-    <div className={`inline-flex rounded-full p-0.5 text-xs font-semibold ${base}`} role="group" aria-label="Language">
+    <div className="inline-flex h-8 items-center rounded-lg border border-line bg-card p-0.5 text-[13px]" role="group" aria-label="Language">
       {[
         ['en', 'EN'],
         ['bn', 'বাংলা'],
@@ -34,9 +36,9 @@ export function LangToggle({ dark = false }) {
           type="button"
           onClick={() => setLang(code)}
           aria-pressed={lang === code}
-          className={`rounded-full px-3 py-1 transition ${
-            lang === code ? (dark ? 'bg-white text-leaf-900' : 'bg-leaf-900 text-white') : 'opacity-80 hover:opacity-100'
-          } ${code === 'bn' ? 'bn' : ''}`}
+          className={`h-7 rounded-md px-2.5 transition-colors duration-150 ${code === 'bn' ? 'bn' : ''} ${
+            lang === code ? 'bg-raised text-fg' : 'text-fg3 hover:text-fg'
+          }`}
         >
           {label}
         </button>
@@ -45,32 +47,45 @@ export function LangToggle({ dark = false }) {
   )
 }
 
-/** Small tag that marks any result as pre-written demo output. */
+/** Marks any result as a pre-written example. Required by the Round 1 rules. */
 export function MockBadge({ className = '' }) {
   const t = useT()
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border border-dashed border-haldi-500 bg-haldi-50 px-2 py-0.5 text-[11px] font-semibold text-haldi-600 ${className}`}
+      className={`code inline-flex items-center rounded border border-dashed border-line px-1.5 py-0.5 text-[11px] text-fg3 ${className}`}
       title="This prototype has no AI or backend. The result is a hard-coded example."
     >
-      <FlaskConical className="h-3 w-3" aria-hidden="true" />
-      {t('Demo · mock output', 'ডেমো · নমুনা ফলাফল')}
+      {t('mock output', 'নমুনা ফলাফল')}
     </span>
   )
 }
 
-export function Card({ className = '', children }) {
-  return <div className={`rounded-2xl border border-soil-200 bg-white p-4 shadow-sm sm:p-5 ${className}`}>{children}</div>
+/** Card. Pass pad={false} when the content manages its own padding (lists, tables). */
+export function Card({ className = '', pad = true, children }) {
+  return <div className={`rounded-2xl border border-line bg-card ${pad ? 'p-5' : ''} ${className}`}>{children}</div>
 }
 
-export function Pill({ tone = 'ok', children }) {
+export function Dot({ tone = 'muted' }) {
+  const c = { ok: 'bg-moss', warn: 'bg-caution', danger: 'bg-alert', muted: 'bg-fg3' }[tone]
+  return <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${c}`} aria-hidden="true" />
+}
+
+export function Tag({ tone = 'muted', children }) {
   const tones = {
-    ok: 'bg-leaf-100 text-leaf-800',
-    warn: 'bg-haldi-100 text-haldi-600',
-    danger: 'bg-red-100 text-red-700',
-    muted: 'bg-soil-100 text-soil-700',
+    ok: 'bg-moss-soft text-moss-dark',
+    warn: 'bg-caution-soft text-caution',
+    danger: 'bg-alert-soft text-alert',
+    muted: 'bg-raised text-fg2',
   }
-  return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${tones[tone]}`}>{children}</span>
+  return <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[12px] ${tones[tone]}`}>{children}</span>
+}
+
+export const btn = {
+  primary:
+    'inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-moss px-5 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-moss-dark active:scale-[0.98] disabled:opacity-40',
+  secondary:
+    'inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-line bg-card px-5 text-[15px] font-medium text-fg transition-colors duration-150 hover:bg-raised active:scale-[0.98]',
+  quiet: 'inline-flex items-center gap-1.5 text-[14px] text-fg2 transition-colors duration-150 hover:text-fg',
 }
 
 export function bnDigits(value) {
@@ -84,4 +99,8 @@ export function useNum() {
     const s = typeof n === 'number' ? n.toLocaleString('en-IN') : String(n)
     return lang === 'bn' ? bnDigits(s) : s
   }
+}
+
+export function PhotoCredit({ children, className = '' }) {
+  return <p className={`text-[11px] leading-4 text-fg3 ${className}`}>{children}</p>
 }

@@ -1,127 +1,109 @@
 import { Link } from 'react-router-dom'
-import { Check, ArrowRight } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { PublicNav, Footer } from '../components/SiteChrome.jsx'
+import { btn } from '../components/ui.jsx'
 import { useT, usePick } from '../lib/lang.jsx'
 import { plans } from '../data/mock.js'
+
+const ICON = { strokeWidth: 1.5, 'aria-hidden': true }
 
 export default function Pricing() {
   const t = useT()
   const pick = usePick()
 
+  // Planned Year-3 mix; the dealer stream leads, so it alone gets the accent
   const flows = [
-    { from: t('Dealers', 'বিক্রেতা'), what: t('Monthly verified listing', 'মাসিক যাচাইকৃত তালিকাভুক্তি'), share: '47%' },
-    { from: t('Input companies', 'উপকরণ কোম্পানি'), what: t('Referral commission + pack codes', 'রেফারেল কমিশন + প্যাক কোড'), share: '41%' },
-    { from: t('NGOs / MFIs', 'এনজিও / এমএফআই'), what: t('Per-farmer programme seats', 'কৃষকপ্রতি প্রকল্প সিট'), share: '12%' },
+    { from: t('Dealers', 'বিক্রেতা'), what: t('Monthly verified listing', 'মাসিক যাচাইকৃত তালিকাভুক্তি'), share: 47, lead: true },
+    { from: t('Input companies', 'উপকরণ কোম্পানি'), what: t('Pack codes and referral commission', 'প্যাক কোড ও রেফারেল কমিশন'), share: 41 },
+    { from: t('NGOs and MFIs', 'এনজিও ও এমএফআই'), what: t('Per-farmer programme seats', 'কৃষকপ্রতি প্রকল্প সিট'), share: 12 },
   ]
 
   return (
     <div className="min-h-dvh">
       <PublicNav />
-      <section className="grain">
-        <div className="mx-auto max-w-6xl px-4 py-14 text-center">
-          <p className="text-sm font-bold uppercase tracking-widest text-haldi-600">{t('Pricing', 'মূল্য')}</p>
-          <h1 className="mx-auto mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-leaf-950">
-            {t('Farmers never pay. The people who profit from trust do.', 'কৃষক কখনো টাকা দেন না। যাদের লাভ বিশ্বাসে, তারা দেন।')}
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-soil-700">
-            {t(
-              'Dealers earn more customers, companies protect their brand from copies, and programmes get measurable results.',
-              'বিক্রেতা পান বেশি ক্রেতা, কোম্পানি নকল থেকে ব্র্যান্ড রক্ষা করে, আর প্রকল্পগুলো পায় মাপা যায় এমন ফলাফল।',
-            )}
-          </p>
-          <p className="mx-auto mt-3 w-fit rounded-full bg-haldi-100 px-3 py-1 text-xs font-semibold text-haldi-600">
-            {t('Planned prices for the pilot. Not yet on sale.', 'পাইলটের পরিকল্পিত দাম। এখনো বিক্রি শুরু হয়নি।')}
-          </p>
-        </div>
+
+      <section className="mx-auto max-w-6xl px-6 pb-12 pt-20">
+        <p className="text-[14px] text-moss">{t('Pricing', 'মূল্য')}</p>
+        <h1 className="mt-3 max-w-3xl text-[44px] font-medium leading-[1.08] tracking-[-0.02em]">
+          {t('Farmers never pay. The people who profit from trust do.', 'কৃষক কখনো টাকা দেন না। যাদের লাভ বিশ্বাসে, তারা দেন।')}
+        </h1>
+        <p className="mt-5 max-w-2xl text-[17px] leading-[1.6] text-fg2">
+          {t(
+            'Dealers get more customers, companies protect their brands from copies, and programmes get results they can measure. These are planned prices for the pilot.',
+            'বিক্রেতা পান বেশি ক্রেতা, কোম্পানি নকল থেকে ব্র্যান্ড রক্ষা করে, আর প্রকল্প পায় মাপা যায় এমন ফলাফল। এগুলো পাইলটের পরিকল্পিত দাম।',
+          )}
+        </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-6">
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <section className="mx-auto max-w-6xl px-6">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {plans.map((p) => (
-            <div
-              key={p.id}
-              className={`relative flex flex-col rounded-3xl p-6 ${
-                p.featured ? 'bg-leaf-900 text-white shadow-xl shadow-leaf-900/20 lg:-translate-y-3' : 'border border-soil-200 bg-white'
-              }`}
-            >
-              {p.featured && (
-                <span className="absolute -top-3 left-6 rounded-full bg-haldi-400 px-3 py-1 text-xs font-bold text-leaf-950">
-                  {t('Main revenue', 'প্রধান আয়')}
-                </span>
-              )}
-              <p className={`text-sm font-bold ${p.featured ? 'text-haldi-400' : 'text-leaf-700'}`}>{pick(p.name)}</p>
-              <p className="mt-3 text-3xl font-extrabold">{pick(p.price)}</p>
-              <p className={`text-sm ${p.featured ? 'text-leaf-100' : 'text-soil-700'}`}>{pick(p.per)}</p>
-              <p className={`mt-3 text-sm font-semibold ${p.featured ? 'text-white' : 'text-soil-900'}`}>{pick(p.who)}</p>
-              <ul className="mt-4 flex-1 space-y-2">
+            <div key={p.id} className={`flex flex-col rounded-2xl border bg-card p-6 ${p.featured ? 'border-moss/50 ring-1 ring-moss/20' : 'border-line'}`}>
+              <div className="flex items-center justify-between">
+                <p className="text-[15px] font-medium">{pick(p.name)}</p>
+                {p.featured && <span className="text-[12px] text-moss">{t('Main revenue', 'প্রধান আয়')}</span>}
+              </div>
+              <p className="num mt-4 text-[32px] font-medium leading-none">{pick(p.price)}</p>
+              <p className="mt-2 text-[13px] text-fg3">{pick(p.per)}</p>
+              <p className="mt-4 text-[14px] text-fg2">{pick(p.who)}</p>
+              <ul className="mt-4 flex-1 space-y-2.5 border-t border-line pt-4">
                 {p.features.map((f) => (
-                  <li key={f.en} className="flex gap-2 text-sm">
-                    <Check className={`mt-0.5 h-4 w-4 shrink-0 ${p.featured ? 'text-haldi-400' : 'text-leaf-600'}`} aria-hidden="true" />
-                    <span className={p.featured ? 'text-leaf-50' : 'text-soil-700'}>{pick(f)}</span>
+                  <li key={f.en} className="flex gap-2.5 text-[14px] leading-[1.5] text-fg">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-fg3" {...ICON} />
+                    {pick(f)}
                   </li>
                 ))}
               </ul>
-              <Link
-                to="/login"
-                className={`mt-6 inline-flex items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold ${
-                  p.featured ? 'bg-haldi-400 text-leaf-950 hover:bg-haldi-500' : 'bg-leaf-100 text-leaf-900 hover:bg-leaf-200'
-                }`}
-              >
+              <Link to="/login" className={`${p.featured ? btn.primary : btn.secondary} mt-6 h-10 text-[14px]`}>
                 {p.id === 'farmer' ? t('Start free', 'বিনামূল্যে শুরু') : t('Join the pilot', 'পাইলটে যোগ দিন')}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid gap-6 rounded-3xl border border-soil-200 bg-white p-6 md:grid-cols-2 md:p-8">
-          <div>
-            <h2 className="text-2xl font-extrabold text-leaf-950">{t('Where the money comes from', 'আয় আসে কোথা থেকে')}</h2>
-            <p className="mt-2 text-sm text-soil-700">
-              {t('Target revenue mix by year 3 (plan, not actuals).', 'তৃতীয় বছরে লক্ষ্য আয়ের ভাগ (পরিকল্পনা, প্রকৃত নয়)।')}
-            </p>
-            <ul className="mt-5 space-y-4">
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
+          <div className="rounded-2xl border border-line bg-card p-6">
+            <h2 className="text-[20px] font-medium">{t('Where the money comes from', 'আয় আসে কোথা থেকে')}</h2>
+            <p className="mt-1 text-[14px] text-fg2">{t('Planned revenue mix in year 3, not actuals', 'তৃতীয় বছরের পরিকল্পিত আয়ের ভাগ, প্রকৃত নয়')}</p>
+            <ul className="mt-6 space-y-5">
               {flows.map((f) => (
                 <li key={f.from}>
-                  <div className="flex justify-between text-sm">
-                    <span className="font-semibold">
-                      {f.from} <span className="font-normal text-soil-700">· {f.what}</span>
+                  <div className="flex items-baseline justify-between gap-4 text-[14px]">
+                    <span className="text-fg">
+                      {f.from} <span className="text-fg3">· {f.what}</span>
                     </span>
-                    <span className="font-bold text-leaf-800">{f.share}</span>
+                    <span className="num text-fg">{f.share}%</span>
                   </div>
-                  <div className="mt-1 h-2 rounded-full bg-soil-100">
-                    <div className="h-full rounded-full bg-leaf-600" style={{ width: f.share }} />
+                  <div className="mt-2 h-1.5 rounded bg-raised">
+                    <div className={`h-full rounded ${f.lead ? 'bg-moss' : 'bg-fg3/45'}`} style={{ width: `${f.share}%` }} />
                   </div>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl bg-leaf-50 p-5">
-            <h3 className="font-bold text-leaf-950">{t('Why a dealer pays ৳499', 'বিক্রেতা কেন ৳৪৯৯ দেন')}</h3>
-            <p className="mt-2 text-sm text-soil-700">
-              {t(
-                'Illustration: if Asol sends a dealer 12 extra customers a month who each spend ৳600, with a 12% margin that is about ৳860 extra profit: more than the fee.',
-                'উদাহরণ: “আসল” মাসে ১২ জন নতুন ক্রেতা পাঠালে, প্রত্যেকে ৳৬০০ খরচ করলে, ১২% লাভে প্রায় ৳৮৬০ বাড়তি লাভ: ফির চেয়ে বেশি।',
-              )}
-            </p>
-            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+          <div className="rounded-2xl border border-line bg-card p-6">
+            <h2 className="text-[20px] font-medium">{t('Why a dealer pays ৳499', 'বিক্রেতা কেন ৳৪৯৯ দেন')}</h2>
+            <dl className="mt-5 divide-y divide-line text-[14px]">
               {[
-                ['12', t('customers / mo', 'ক্রেতা / মাস')],
-                ['৳7,200', t('extra sales', 'বাড়তি বিক্রি')],
-                ['~৳860', t('extra profit', 'বাড়তি লাভ')],
-              ].map(([v, l]) => (
-                <div key={l} className="rounded-xl bg-white p-3">
-                  <p className="text-lg font-extrabold text-leaf-800">{v}</p>
-                  <p className="text-[11px] text-soil-700">{l}</p>
+                [t('Referred buyers a month', 'মাসে রেফার্ড ক্রেতা'), '12'],
+                [t('Spend per buyer', 'ক্রেতাপ্রতি খরচ'), '৳600'],
+                [t('Extra sales', 'বাড়তি বিক্রি'), '৳7,200'],
+                [t('Dealer margin', 'বিক্রেতার লাভের হার'), '12%'],
+                [t('Extra profit a month', 'মাসে বাড়তি লাভ'), '~৳860'],
+              ].map(([k, v], i, a) => (
+                <div key={k} className="flex justify-between py-2.5">
+                  <dt className="text-fg2">{k}</dt>
+                  <dd className={`num ${i === a.length - 1 ? 'font-medium text-moss-dark' : 'text-fg'}`}>{v}</dd>
                 </div>
               ))}
-            </div>
-            <p className="mt-3 text-[11px] text-soil-700/80">{t('Assumptions to be tested in the pilot.', 'পাইলটে অনুমানগুলো যাচাই করা হবে।')}</p>
+            </dl>
+            <p className="mt-3 text-[12px] text-fg3">{t('Assumptions to test in the pilot', 'পাইলটে যাচাই করা হবে')}</p>
           </div>
         </div>
       </section>
+
       <Footer />
     </div>
   )

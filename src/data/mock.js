@@ -150,7 +150,7 @@ export const verifyExamples = {
         bn: 'লেবেলের নিবন্ধন নম্বর কোনো নিবন্ধিত পণ্যের সাথে মেলেনি।',
       },
       {
-        en: 'Seller is not a Asol verified dealer.',
+        en: 'Seller is not an Asol verified dealer.',
         bn: 'বিক্রেতা “আসল” অ্যাপে যাচাইকৃত নন।',
       },
     ],
@@ -160,17 +160,18 @@ export const verifyExamples = {
 // ── Leaf-scan demo result ───────────────────────────────────────
 export const scanResult = {
   crop: { en: 'Boro rice', bn: 'বোরো ধান' },
+  spots: { en: '3 lesions found', bn: '৩টি দাগ পাওয়া গেছে' },
   disease: { en: 'Rice blast', bn: 'ধানের ব্লাস্ট রোগ' },
   latin: 'Magnaporthe oryzae',
   confidence: 92,
-  severity: { en: 'Moderate · about 18% of leaf area', bn: 'মাঝারি · পাতার প্রায় ১৮%' },
+  severity: { en: 'Moderate · 3 of 3 stems show lesions', bn: 'মাঝারি · ৩টি কাণ্ডের ৩টিতেই দাগ' },
   others: [
     { name: { en: 'Brown spot', bn: 'বাদামি দাগ রোগ' }, p: 6 },
     { name: { en: 'Sheath blight', bn: 'খোল পোড়া রোগ' }, p: 2 },
   ],
   signs: {
-    en: 'Spindle-shaped spots with grey centres and brown edges.',
-    bn: 'মাকুর মতো দাগ, মাঝখানে ধূসর ও কিনারা বাদামি।',
+    en: 'Dark brown to black bands at the stem nodes, the node blast form of the disease',
+    bn: 'কাণ্ডের গিঁটে গাঢ় বাদামি থেকে কালো দাগ, যা গিঁট ব্লাস্ট নামে পরিচিত',
   },
   steps: [
     {
@@ -271,3 +272,22 @@ export const facts = [
     source: 'CABI PlantwisePlus, 2024',
   },
 ]
+
+// Photos (real, freely licensed, see README "Image credits")
+export const photos = {
+  hero: {
+    src: '/photos/paddy-farmer-rajshahi.webp',
+    alt: { en: 'A farmer weeding a Boro rice trial plot at BRRI Rajshahi', bn: 'ব্রি রাজশাহীতে বোরো ধানের প্লটে আগাছা পরিষ্কার করছেন একজন কৃষক' },
+    credit: 'Photo: Tahmid Reza, CC BY-SA 4.0, via Wikimedia Commons',
+  },
+  field: {
+    src: '/photos/paddy-gaibandha.webp',
+    alt: { en: 'Transplanted paddy in Gaibandha, Bangladesh', bn: 'গাইবান্ধায় রোপণ করা ধানক্ষেত' },
+    credit: 'Photo: Ibrahim Husain Meraj, CC BY-SA 3.0, via Wikimedia Commons',
+  },
+  blast: {
+    src: '/photos/rice-blast-leaf.webp',
+    alt: { en: 'Rice stems with node blast lesions', bn: 'গিঁট ব্লাস্টে আক্রান্ত ধানের কাণ্ড' },
+    credit: 'Photo: Donald Groth, LSU AgCenter, Bugwood.org, public domain, via Wikimedia Commons (cropped)',
+  },
+}

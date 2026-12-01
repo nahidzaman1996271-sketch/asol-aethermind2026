@@ -29,7 +29,7 @@
 **🖥 SHOW:**
 1. Scroll the landing page: the three cited facts, then the "How it works" steps.
 2. Click **Try the demo**.
-3. On the onboarding screen, choose **Farmer** → click **Fill demo number and code** → **Verify & continue** → pick **বাংলা**, then English again → **Open my dashboard**.
+3. On the onboarding screen, choose **Farmer** → click **Fill demo number and code** → **Verify and continue** → pick **বাংলা**, then English again → **Open my dashboard**.
 
 **🎙 SAY (Speaker 2):**
 > Asol is a Bangla-first app. Sign-up is just a phone number, your crops and your area.
@@ -41,16 +41,16 @@
 > The home screen shows local alerts. Here, a fake batch was reported nearby. Below that are the best time to spray, verified dealers close by, and a disease map for the district.
 
 ### 1:05–1:35 · Crop doctor (free hook)
-**🖥 SHOW:** Click **Scan a sick leaf** → **Take photo & scan**. Let the scan animation run, then scroll the result: Rice blast 92%, what to do, the spray window and the two genuine products at verified shops. Point at the yellow "Demo · mock output" tag.
+**🖥 SHOW:** Click **Check a sick plant** → **Take photo and scan**. Let the scan animation run, then scroll the result: Rice blast 92%, what to do, the spray window and the two genuine products at verified shops. Point at the small "mock output" tag.
 
 **🎙 SAY:**
-> The crop doctor is free. Rahima photographs a rice leaf. Asol says it is likely rice blast, how serious it is, and what to do today. Then it names the right active ingredient, and which verified dealers nearby have it in stock. In this prototype the result is mock data, as the Round 1 rules require.
+> The crop doctor is free. Rahima photographs her rice stems. Asol says it is likely rice blast, how serious it is, and what to do today. Then it names the right active ingredient, and which verified dealers nearby have it in stock. In this prototype the result is mock data, as the Round 1 rules require.
 
 ### 1:35–2:00 · Verify the pack (differentiator)
 **🖥 SHOW:**
-1. Click **At the shop: verify the pack**.
-2. Click the **Kiranmax** demo pack. The red "Suspect: do not buy" result appears; show the three reasons and click **Report this shop anonymously**.
-3. Click the **Tricyzole** demo pack. The green "Genuine product" result appears.
+1. Click **At the shop, verify the pack**.
+2. Click the **Kiranmax** demo pack. The red "Suspect, do not buy" result appears; show the three reasons and click **Report this shop anonymously**.
+3. Click the **Tricyzole** demo pack. The green "Genuine" result appears.
 
 **🎙 SAY:**
 > At the shop, she scans the code on the pack before paying. This one is suspect: the same code has been scanned over four thousand times in three districts, and its registration number doesn't match. She gets a genuine alternative nearby, and can report the shop. That check, linked to a network of verified dealers, is something no farm app we found in Bangladesh offers.

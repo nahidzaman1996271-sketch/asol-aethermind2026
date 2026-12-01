@@ -84,7 +84,7 @@ Every screen has an **English / বাংলা** toggle.
 - React 19 + Vite 8 (static single-page app, `HashRouter` so every screen works as plain static files)
 - Tailwind CSS 4
 - lucide-react icons
-- Self-hosted fonts: Inter and Hind Siliguri (Bangla), via Fontsource
+- Self-hosted fonts: Instrument Sans, Hind Siliguri (Bangla) and IBM Plex Mono, via Fontsource
 - Hosted on Vercel as static files
 
 ### Run locally
@@ -121,11 +121,23 @@ None of the following exists in this repository yet. It will be built after the 
 
 | Tool | What it was used for |
 |---|---|
-| **Claude Code** (Anthropic, Claude Opus 5.5 model) | Idea research and web searches for statistics; writing the React/Tailwind frontend code; drafting the English and Bangla UI copy; drawing the SVG leaf illustration and logo; writing this README, the pitch deck and the video script. |
+| **Claude Code** (Anthropic, Claude Opus 5.5 model) | Idea research and web searches for statistics; writing the React/Tailwind frontend code; drafting the English and Bangla UI copy; drawing the flat SVG logo mark; a design clean-up pass that follows the open-source *unslop* guide (see below); writing this README, the pitch deck and the video script. |
 
 **AI-generated images:**
-- The rice-leaf illustration on the Crop doctor screen and the Asol logo/favicon are SVG graphics written by Claude Code. The leaf illustration is labelled **"AI-generated illustration"** inside the app.
-- There are no photos or other generated images.
+- The only AI-generated graphic is the small Asol logo mark and favicon: a flat SVG written by Claude Code.
+- All photos are real photographs by named photographers, listed under *Image credits* below. None of them is AI-generated.
+
+## Image credits
+
+All photos come from Wikimedia Commons under free licenses. They were resized and converted to WebP; the rice-blast photo was also cropped. Each credit is also shown in the app next to the photo and in the footer.
+
+| File in this repo | Original | Author | License |
+|---|---|---|---|
+| `public/photos/paddy-farmer-rajshahi.webp` | [Farmer working in a Paddy Field in BRRI Rajshahi.jpg](https://commons.wikimedia.org/wiki/File:Farmer_working_in_a_Paddy_Field_in_BRRI_Rajshahi.jpg) | Tahmid Reza | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `public/photos/paddy-gaibandha.webp` | [Paddy field, Gaibandha, Bangladesh 1.JPG](https://commons.wikimedia.org/wiki/File:Paddy_field,_Gaibandha,_Bangladesh_1.JPG) | Ibrahim Husain Meraj | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `public/photos/rice-blast-leaf.webp` | [Rice blast symptoms.jpg](https://commons.wikimedia.org/wiki/File:Rice_blast_symptoms.jpg) | Donald Groth, LSU AgCenter, Bugwood.org | Public domain |
+
+The two CC BY-SA photos (as modified here) are shared under the same CC BY-SA licenses, not under this repo's MIT license.
 
 ## External libraries and open-source tools
 
@@ -136,7 +148,9 @@ None of the following exists in this repository yet. It will be built after the 
 | [Vite](https://vite.dev) and @vitejs/plugin-react | MIT | Build tool |
 | [Tailwind CSS](https://tailwindcss.com) and @tailwindcss/vite | MIT | Styling |
 | [lucide-react](https://lucide.dev) | ISC | Icons |
-| [Fontsource](https://fontsource.org): Inter, Hind Siliguri | SIL OFL 1.1 | Self-hosted fonts |
+| [Fontsource](https://fontsource.org): Instrument Sans, Hind Siliguri, IBM Plex Mono | SIL OFL 1.1 | Self-hosted fonts |
+| [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) | CC BY 4.0 | Design guide followed for the UI clean-up (spacing, colour, type rules). No code from it is included |
+| [Wikimedia Commons](https://commons.wikimedia.org) | see *Image credits* | Source of the three photos |
 | [oxlint](https://oxc.rs) | MIT | Linting |
 | [Vercel](https://vercel.com) and Vercel CLI | — | Static hosting |
 | Microsoft Edge (headless) | — | README screenshots and the deck PDF export |

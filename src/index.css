@@ -1,32 +1,35 @@
 @import "tailwindcss";
 
+/*
+  Asol design tokens
+  World: a village input-shop counter and the paddy outside it.
+  Warm, quiet neutrals; one moss accent; red only for "suspect".
+  Spacing on a 4px grid, weights 400–600, radii 8 / 12 / 16.
+*/
 @theme {
-  --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
-  --font-bn: "Hind Siliguri", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-bn: "Hind Siliguri", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --color-leaf-50: #f0fdf4;
-  --color-leaf-100: #dcfce7;
-  --color-leaf-200: #bbf7d0;
-  --color-leaf-300: #86efac;
-  --color-leaf-500: #22c55e;
-  --color-leaf-600: #16a34a;
-  --color-leaf-700: #15803d;
-  --color-leaf-800: #166534;
-  --color-leaf-900: #14532d;
-  --color-leaf-950: #0a2e1a;
+  --color-page: #f7f4ee;
+  --color-card: #fdfbf7;
+  --color-raised: #efe9df;
+  --color-line: rgb(31 27 22 / 0.1);
 
-  --color-haldi-50: #fffbeb;
-  --color-haldi-100: #fef3c7;
-  --color-haldi-200: #fde68a;
-  --color-haldi-400: #fbbf24;
-  --color-haldi-500: #f59e0b;
-  --color-haldi-600: #d97706;
+  --color-fg: #1f1b16;
+  --color-fg2: #5e554a;
+  --color-fg3: #766d61;
 
-  --color-soil-50: #faf7f2;
-  --color-soil-100: #f3ede3;
-  --color-soil-200: #e6dccb;
-  --color-soil-700: #5c4a35;
-  --color-soil-900: #2b2117;
+  --color-moss: #3d6b35;
+  --color-moss-dark: #31572b;
+  --color-moss-soft: #e7ede0;
+
+  --color-alert: #b42318;
+  --color-alert-soft: #f8e7e3;
+  --color-caution: #8a5a00;
+  --color-caution-soft: #f5ecd8;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -34,30 +37,56 @@ html {
 }
 
 body {
-  @apply bg-soil-50 text-soil-900 antialiased;
+  background: var(--color-page);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Bangla text gets a font with proper conjunct shaping and a little more line height */
+/* Bangla needs its own face and a little more line height for vowel marks */
 :lang(bn),
 .bn {
   font-family: var(--font-bn);
-  line-height: 1.6;
+}
+:lang(bn) body,
+.bn {
+  line-height: 1.65;
 }
 
-.grain {
-  background-image: radial-gradient(rgba(20, 83, 45, 0.07) 1px, transparent 1px);
-  background-size: 14px 14px;
+/* Signature: codes printed like label text */
+.code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
-@keyframes scanline {
-  0% { top: 6%; }
-  50% { top: 88%; }
-  100% { top: 6%; }
+.num {
+  font-variant-numeric: tabular-nums;
 }
-.scanline {
-  animation: scanline 1.6s ease-in-out infinite;
+
+:focus-visible {
+  outline: 2px solid var(--color-moss);
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 360ms var(--ease-out) both;
+}
+
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.progress {
+  transform-origin: left;
+  animation: progress 1600ms var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scanline { animation: none; }
+  .rise, .progress { animation: none; }
 }
