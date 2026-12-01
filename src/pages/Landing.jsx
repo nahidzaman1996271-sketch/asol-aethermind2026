@@ -11,15 +11,17 @@ const ICON = { strokeWidth: 1.5, 'aria-hidden': true }
 function PackCheck() {
   const t = useT()
   return (
-    <div className="w-[300px] rounded-2xl border border-line bg-card p-4 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
-      <div className="flex items-center justify-between">
-        <p className="text-[13px] text-fg2">{t('Pack check', 'প্যাক যাচাই')}</p>
-        <MockBadge />
-      </div>
+    <div className="w-[328px] max-w-[calc(100vw-48px)] rounded-2xl border border-line bg-card p-4 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+      <p className="border-b border-line pb-3 text-[13px] leading-[1.4] text-fg2">
+        {t('Example: what a farmer sees after scanning a fake pack', 'উদাহরণ: নকল প্যাক স্ক্যান করলে কৃষক যা দেখেন')}
+      </p>
       <div className="mt-3 flex items-start gap-2.5">
         <ShieldAlert className="mt-0.5 h-[18px] w-[18px] shrink-0 text-alert" {...ICON} />
-        <div>
-          <p className="text-[15px] font-medium text-alert">{t('Suspect, do not buy', 'সন্দেহজনক, কিনবেন না')}</p>
+        <div className="flex-1">
+          <div className="flex items-start justify-between gap-2">
+            <p className="text-[15px] font-medium text-alert">{t('Suspect, do not buy', 'সন্দেহজনক, কিনবেন না')}</p>
+            <MockBadge className="shrink-0" />
+          </div>
           <p className="mt-0.5 text-[13px] text-fg2">{t('Code scanned 4,212 times in 3 districts', 'কোডটি ৩ জেলায় ৪,২১২ বার স্ক্যান হয়েছে')}</p>
         </div>
       </div>
