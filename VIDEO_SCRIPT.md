@@ -53,7 +53,7 @@
 3. Click the **Tricyzole** demo pack. The green "Genuine product" result appears.
 
 **🎙 SAY:**
-> At the shop, she scans the code on the pack before paying. This one is suspect: the same code has been scanned over four thousand times in three districts, and its registration number doesn't match. She gets a genuine alternative nearby, and can report the shop. That check, linked to a network of verified dealers, is what no other app in Bangladesh offers.
+> At the shop, she scans the code on the pack before paying. This one is suspect: the same code has been scanned over four thousand times in three districts, and its registration number doesn't match. She gets a genuine alternative nearby, and can report the shop. That check, linked to a network of verified dealers, is something no farm app we found in Bangladesh offers.
 
 ### 2:00–2:25 · Business model + architecture
 **🖥 SHOW:** Click **Plans** to show the pricing page (the four plans, then the revenue mix). Cut to deck slide 6 (architecture diagram).

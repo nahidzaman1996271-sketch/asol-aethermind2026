@@ -259,7 +259,7 @@ export const facts = [
   },
   {
     value: '৳15,000 cr',
-    label: { en: 'pesticide market a year, with fakes sold alongside', bn: 'বছরে কীটনাশকের বাজার, পাশাপাশি নকলও বিক্রি হয়' },
+    label: { en: 'a year: the size of the pesticide market', bn: 'বছরে কীটনাশকের বাজারের আকার' },
     source: 'Daily Observer, 30 Jul 2026',
   },
   {

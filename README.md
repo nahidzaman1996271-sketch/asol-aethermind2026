@@ -123,8 +123,6 @@ None of the following exists in this repository yet. It will be built after the 
 |---|---|
 | **Claude Code** (Anthropic, Claude Opus 5.5 model) | Idea research and web searches for statistics; writing the React/Tailwind frontend code; drafting the English and Bangla UI copy; drawing the SVG leaf illustration and logo; writing this README, the pitch deck and the video script. |
 
-All AI-assisted output was reviewed by the team. The team should add any other AI tool it used to this table before submitting.
-
 **AI-generated images:**
 - The rice-leaf illustration on the Crop doctor screen and the Asol logo/favicon are SVG graphics written by Claude Code. The leaf illustration is labelled **"AI-generated illustration"** inside the app.
 - There are no photos or other generated images.
@@ -142,6 +140,9 @@ All AI-assisted output was reviewed by the team. The team should add any other A
 | [oxlint](https://oxc.rs) | MIT | Linting |
 | [Vercel](https://vercel.com) and Vercel CLI | — | Static hosting |
 | Microsoft Edge (headless) | — | README screenshots and the deck PDF export |
+| Node.js and npm | MIT / Artistic-2.0 | Running the build |
+| Git and GitHub CLI (`gh`) | GPL-2.0 / MIT | Version control and creating the repo |
+| Python (with Pillow) | PSF / MIT-CMU | Small helper scripts for checking screenshots and the PDF (not part of the app) |
 
 ## Team: Candy Crush (AM26-0206)
 
