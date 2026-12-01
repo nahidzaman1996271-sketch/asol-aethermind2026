@@ -148,8 +148,8 @@ None of the following exists in this repository yet. It will be built after the 
 
 | Name | Role |
 |---|---|
-| Nahid Ibn Zaman | Team member |
-| Farhan Ishraq Ifti | Team member |
+| Nahid Ibn Zaman | Frontend & product |
+| Farhan Ishraq Ifti | Research & pitch |
 
 ## Submission materials
 
