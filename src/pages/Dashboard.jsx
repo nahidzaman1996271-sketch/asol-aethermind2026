@@ -1,13 +1,20 @@
 import { Link } from 'react-router-dom'
 import { ScanLine, ShieldCheck, Sun, CloudRain, Cloud, MapPin, ChevronRight, Star } from 'lucide-react'
 import { Card, MockBadge, Dot, Tag, useNum } from '../components/ui.jsx'
-import { useT, usePick } from '../lib/lang.jsx'
-import { farmer, weather, sprayWindow, alerts, recentScans, dealers, districtRisk } from '../data/mock.js'
+import { useT, usePick, useLang } from '../lib/lang.jsx'
+import { farmer, weather, sprayWindow, alerts, recentScans, dealers, photos } from '../data/mock.js'
+import { nwDistricts, nwMap, shibganj } from '../data/nwDistricts.js'
 
 const ICON = { strokeWidth: 1.5, 'aria-hidden': true }
 const WEATHER_ICON = { sun: Sun, rain: CloudRain, cloud: Cloud }
-// Neutral steps for low risk, the alert colour only for the one district that matters
-const RISK_FILL = ['#e7e1d6', '#d6cdbd', '#b9ab95', '#b42318']
+// Neutral steps for low risk; the alert colour only for the district that matters
+const RISK_FILL = ['#f1ece3', '#e3dacb', '#cdbfa8', '#c9493c']
+const RISK_LABEL = [
+  ['None', 'নেই'],
+  ['Low', 'কম'],
+  ['Medium', 'মাঝারি'],
+  ['High', 'বেশি'],
+]
 
 function SectionTitle({ children, aside }) {
   return (
@@ -20,23 +27,65 @@ function SectionTitle({ children, aside }) {
 
 function RiskMap() {
   const t = useT()
+  const lang = useLang().lang
   return (
-    <Card>
-      <SectionTitle aside={<MockBadge />}>{t('Blast reports this week', 'এই সপ্তাহে ব্লাস্টের রিপোর্ট')}</SectionTitle>
-      {/* Static illustrative SVG. No map tiles, no network. */}
-      <svg viewBox="0 0 140 190" className="mx-auto mt-4 h-52 w-full" role="img" aria-label={t('District risk map, illustrative', 'জেলাভিত্তিক ঝুঁকির নমুনা ম্যাপ')}>
-        <path d="M10 15 L120 10 L135 60 L125 120 L130 180 L40 185 L8 140 L15 80 Z" fill="#f3eee5" stroke="rgba(31,27,22,0.12)" />
-        {districtRisk.map((d) => (
-          <g key={d.id}>
-            <circle cx={d.x} cy={d.y} r={d.r === 3 ? 9 : 6} fill={RISK_FILL[d.r]} />
-            <text x={d.x} y={d.y + (d.r === 3 ? 19 : 15)} textAnchor="middle" fontSize="6.5" fill={d.r === 3 ? '#1f1b16' : '#766d61'}>
-              {d.id}
-            </text>
-          </g>
+    <Card pad={false}>
+      <div className="px-5 pt-5">
+        <SectionTitle aside={<MockBadge />}>{t('Blast reports this week', 'এই সপ্তাহে ব্লাস্টের রিপোর্ট')}</SectionTitle>
+        <p className="mt-1 text-[13px] text-fg2">{t('Rajshahi and Rangpur divisions', 'রাজশাহী ও রংপুর বিভাগ')}</p>
+      </div>
+
+      {/* Real district borders (geoBoundaries), drawn as static SVG. Report counts are mock. */}
+      <svg
+        viewBox={`-6 -6 ${nwMap.width + 12} ${nwMap.height + 12}`}
+        className="mx-auto mt-3 block h-[340px] w-auto"
+        role="img"
+        aria-label={t('Map of north-west districts, Bogura has the most blast reports', 'উত্তর-পশ্চিমের জেলার ম্যাপ, বগুড়ায় সবচেয়ে বেশি ব্লাস্ট রিপোর্ট')}
+      >
+        {nwDistricts.map((d) => (
+          <path key={d.name} d={d.d} fill={RISK_FILL[d.risk]} stroke="#fdfbf7" strokeWidth="1.2" strokeLinejoin="round" />
         ))}
+        {nwDistricts.map((d) => (
+          <text
+            key={d.name}
+            x={d.cx}
+            y={d.cy}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={d.risk === 3 ? 14 : 11}
+            fill={d.risk === 3 ? '#ffffff' : '#5e554a'}
+            className={lang === 'bn' ? 'bn' : ''}
+          >
+            {lang === 'bn' ? d.bn : d.name.replace('Chapai ', '')}
+          </text>
+        ))}
+        {/* The farmer's own upazila */}
+        <circle cx={shibganj.x} cy={shibganj.y} r="4.5" fill="#fdfbf7" stroke="#1f1b16" strokeWidth="1.5" />
+        <text x={shibganj.x} y={shibganj.y + 16} textAnchor="middle" fontSize="11" fill="#ffffff" className={lang === 'bn' ? 'bn' : ''}>
+          {t('You', 'আপনি')}
+        </text>
       </svg>
-      <p className="mt-2 text-[13px] text-fg2">
-        {t('Bogura has the most reports: 38 farms in Shibganj', 'বগুড়ায় সবচেয়ে বেশি রিপোর্ট: শিবগঞ্জে ৩৮টি খামার')}
+
+      <div className="flex flex-wrap gap-x-4 gap-y-1 px-5 text-[12px] text-fg2">
+        {RISK_LABEL.map(([en, bn], i) => (
+          <span key={en} className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm border border-line" style={{ background: RISK_FILL[i] }} />
+            {t(en, bn)}
+          </span>
+        ))}
+      </div>
+
+      {/* Latest report, with the real photo the farmer sent */}
+      <div className="mt-4 flex items-center gap-3 border-t border-line px-5 py-4">
+        <img src={photos.blast.src} alt={t('Photo from the latest report', 'সর্বশেষ রিপোর্টের ছবি')} className="h-14 w-14 shrink-0 rounded-[10px] object-cover" width="56" height="56" />
+        <div className="min-w-0 flex-1">
+          <p className="text-[14px] text-fg">{t('Latest: node blast near Shibganj', 'সর্বশেষ: শিবগঞ্জের কাছে গিঁট ব্লাস্ট')}</p>
+          <p className="text-[13px] text-fg2">{t('38 farms reported in Bogura this week', 'এই সপ্তাহে বগুড়ায় ৩৮টি খামারের রিপোর্ট')}</p>
+        </div>
+        <span className="shrink-0 text-[12px] text-fg3">{t('2 h ago', '২ ঘণ্টা আগে')}</span>
+      </div>
+      <p className="border-t border-line px-5 py-3 text-[11px] leading-4 text-fg3">
+        {t('Borders: geoBoundaries (BBS, OCHA), CC BY 3.0 IGO.', 'সীমানা: geoBoundaries (BBS, OCHA), CC BY 3.0 IGO।')} {photos.blast.credit}
       </p>
     </Card>
   )

@@ -137,6 +137,8 @@ All photos come from Wikimedia Commons under free licenses. They were resized an
 | `public/photos/paddy-gaibandha.webp` | [Paddy field, Gaibandha, Bangladesh 1.JPG](https://commons.wikimedia.org/wiki/File:Paddy_field,_Gaibandha,_Bangladesh_1.JPG) | Ibrahim Husain Meraj | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `public/photos/rice-blast-leaf.webp` | [Rice blast symptoms.jpg](https://commons.wikimedia.org/wiki/File:Rice_blast_symptoms.jpg) | Donald Groth, LSU AgCenter, Bugwood.org | Public domain |
 
+**Map data:** the district borders on the dashboard's blast-report map come from [geoBoundaries](https://www.geoboundaries.org) (gbOpen BGD ADM2, 2020; source BBS and OCHA ROAP), licensed [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). They were simplified and converted into static SVG paths in `src/data/nwDistricts.js`. The report counts on the map are mock data.
+
 The two CC BY-SA photos (as modified here) are shared under the same CC BY-SA licenses, not under this repo's MIT license.
 
 ## External libraries and open-source tools
@@ -151,6 +153,7 @@ The two CC BY-SA photos (as modified here) are shared under the same CC BY-SA li
 | [Fontsource](https://fontsource.org): Instrument Sans, Hind Siliguri, IBM Plex Mono | SIL OFL 1.1 | Self-hosted fonts |
 | [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) | CC BY 4.0 | Design guide followed for the UI clean-up (spacing, colour, type rules). No code from it is included |
 | [Wikimedia Commons](https://commons.wikimedia.org) | see *Image credits* | Source of the three photos |
+| [geoBoundaries](https://www.geoboundaries.org) | CC BY 3.0 IGO | District borders for the dashboard map, converted to static SVG |
 | [oxlint](https://oxc.rs) | MIT | Linting |
 | [Vercel](https://vercel.com) and Vercel CLI | — | Static hosting |
 | Microsoft Edge (headless) | — | README screenshots and the deck PDF export |

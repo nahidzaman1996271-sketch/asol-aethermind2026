@@ -104,17 +104,6 @@ export const recentScans = [
   },
 ]
 
-// District risk tiles for the static outbreak map (0 = none, 3 = high). Illustrative only.
-export const districtRisk = [
-  { id: 'Rangpur', x: 70, y: 40, r: 1 },
-  { id: 'Dinajpur', x: 25, y: 30, r: 0 },
-  { id: 'Gaibandha', x: 105, y: 70, r: 2 },
-  { id: 'Joypurhat', x: 30, y: 85, r: 1 },
-  { id: 'Bogura', x: 75, y: 110, r: 3 },
-  { id: 'Naogaon', x: 20, y: 130, r: 2 },
-  { id: 'Sirajganj', x: 105, y: 150, r: 1 },
-  { id: 'Natore', x: 50, y: 160, r: 0 },
-]
 
 // ── Verify-input demo examples ─────────────────────────────────
 export const verifyExamples = {
