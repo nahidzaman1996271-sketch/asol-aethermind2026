@@ -150,8 +150,8 @@ export const verifyExamples = {
         bn: 'লেবেলের নিবন্ধন নম্বর কোনো নিবন্ধিত পণ্যের সাথে মেলেনি।',
       },
       {
-        en: 'Seller is not a Fosholi verified dealer.',
-        bn: 'বিক্রেতা ফসলি-যাচাইকৃত নন।',
+        en: 'Seller is not a Asol verified dealer.',
+        bn: 'বিক্রেতা “আসল” অ্যাপে যাচাইকৃত নন।',
       },
     ],
   },
@@ -258,16 +258,16 @@ export const facts = [
     source: 'BBS Labour Force Survey 2022 (45.33%)',
   },
   {
-    value: '16.9M',
-    label: { en: 'farming households', bn: 'কৃষি পরিবার' },
-    source: 'BBS Agriculture Census 2019, final report (2022)',
+    value: '৳15,000 cr',
+    label: { en: 'pesticide market a year, with fakes sold alongside', bn: 'বছরে কীটনাশকের বাজার, পাশাপাশি নকলও বিক্রি হয়' },
+    source: 'Daily Observer, 30 Jul 2026',
   },
   {
-    value: '30%',
+    value: '~1 lakh',
     label: {
-      en: 'of pesticide samples in one BARI test had only half the stated active ingredient',
-      bn: 'একটি বারি পরীক্ষায় কীটনাশক নমুনায় ঘোষিত উপাদানের অর্ধেক',
+      en: 'registered agro-input dealers, with no certification scheme yet',
+      bn: 'নিবন্ধিত কৃষি-উপকরণ বিক্রেতা, এখনো কোনো সনদ ব্যবস্থা নেই',
     },
-    source: 'BARI test of 32 samples, reported in The Daily Star',
+    source: 'CABI PlantwisePlus, 2024',
   },
 ]

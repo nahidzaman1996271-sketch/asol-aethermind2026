@@ -5,7 +5,7 @@ import { Card, MockBadge, Pill, useNum } from '../components/ui.jsx'
 import { useT, usePick } from '../lib/lang.jsx'
 import { scanResult as R, dealers, sprayWindow } from '../data/mock.js'
 
-/** Hand-drawn SVG of a rice leaf with blast lesions (illustration, not a photo, not AI-generated). */
+/** SVG illustration of a rice leaf with blast lesions. AI-generated (written by Claude Code); labelled as such in the UI. */
 function LeafArt({ className = '' }) {
   return (
     <svg viewBox="0 0 300 300" className={className} role="img" aria-label="Illustration of a rice leaf with blast spots">
@@ -88,7 +88,7 @@ export default function Scan() {
             )}
           </div>
           <p className="mt-2 text-center text-[11px] text-soil-700/70">
-            {t('Illustration (vector drawing), not a real photo', 'অঙ্কিত ছবি (ভেক্টর), আসল ফটো নয়')}
+            {t('AI-generated illustration (SVG written with Claude Code). Not a real photo.', 'এআই-তৈরি ছবি (Claude Code দিয়ে লেখা SVG)। আসল ফটো নয়।')}
           </p>
           <div className="mt-3 grid grid-cols-3 gap-2">
             <button

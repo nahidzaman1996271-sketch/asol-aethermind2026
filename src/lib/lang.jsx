@@ -3,10 +3,10 @@ import { createContext, useContext, useEffect, useState } from 'react'
 const LangContext = createContext({ lang: 'en', setLang: () => {} })
 
 export function LangProvider({ children }) {
-  const [lang, setLang] = useState(() => localStorage.getItem('fosholi-lang') || 'en')
+  const [lang, setLang] = useState(() => localStorage.getItem('asol-lang') || 'en')
 
   useEffect(() => {
-    localStorage.setItem('fosholi-lang', lang)
+    localStorage.setItem('asol-lang', lang)
     document.documentElement.lang = lang === 'bn' ? 'bn' : 'en'
   }, [lang])
 

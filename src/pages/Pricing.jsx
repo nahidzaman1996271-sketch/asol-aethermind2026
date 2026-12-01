@@ -102,8 +102,8 @@ export default function Pricing() {
             <h3 className="font-bold text-leaf-950">{t('Why a dealer pays ৳499', 'বিক্রেতা কেন ৳৪৯৯ দেন')}</h3>
             <p className="mt-2 text-sm text-soil-700">
               {t(
-                'Illustration: if Fosholi sends a dealer 12 extra customers a month who each spend ৳600, with a 12% margin that is about ৳860 extra profit: more than the fee.',
-                'উদাহরণ: ফসলি মাসে ১২ জন নতুন ক্রেতা পাঠালে, প্রত্যেকে ৳৬০০ খরচ করলে, ১২% লাভে প্রায় ৳৮৬০ বাড়তি লাভ: ফির চেয়ে বেশি।',
+                'Illustration: if Asol sends a dealer 12 extra customers a month who each spend ৳600, with a 12% margin that is about ৳860 extra profit: more than the fee.',
+                'উদাহরণ: “আসল” মাসে ১২ জন নতুন ক্রেতা পাঠালে, প্রত্যেকে ৳৬০০ খরচ করলে, ১২% লাভে প্রায় ৳৮৬০ বাড়তি লাভ: ফির চেয়ে বেশি।',
               )}
             </p>
             <div className="mt-4 grid grid-cols-3 gap-2 text-center">

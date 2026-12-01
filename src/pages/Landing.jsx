@@ -74,8 +74,8 @@ export default function Landing() {
       icon: ScanLine,
       title: t('1. Scan a sick leaf, free', '১. অসুস্থ পাতা স্ক্যান করুন, বিনামূল্যে'),
       body: t(
-        'Take a photo. Fosholi names the disease, how bad it is, and the active ingredient that treats it.',
-        'ছবি তুলুন। ফসলি রোগের নাম, কতটা ক্ষতি আর কোন উপাদানে সারবে তা জানায়।',
+        'Take a photo. Asol names the disease, how bad it is, and the active ingredient that treats it.',
+        'ছবি তুলুন। “আসল” অ্যাপ রোগের নাম, কতটা ক্ষতি আর কোন উপাদানে সারবে তা জানায়।',
       ),
     },
     {
@@ -116,8 +116,8 @@ export default function Landing() {
             </p>
             <p className="mt-5 max-w-xl text-base text-soil-700 sm:text-lg">
               {t(
-                'Fosholi connects farmers to a network of verified input dealers. Scan any pack to check it is genuine, and get a free crop doctor that tells you exactly what to buy.',
-                'ফসলি কৃষকদের যাচাইকৃত উপকরণ বিক্রেতাদের সাথে যুক্ত করে। যেকোনো প্যাক স্ক্যান করে আসল কিনা দেখুন, আর বিনামূল্যে ফসলের ডাক্তার জানাবে ঠিক কী কিনবেন।',
+                'Asol connects farmers to a network of verified input dealers. Scan any pack to check it is genuine, and get a free crop doctor that tells you exactly what to buy.',
+                '“আসল” অ্যাপ কৃষকদের যাচাইকৃত উপকরণ বিক্রেতাদের সাথে যুক্ত করে। যেকোনো প্যাক স্ক্যান করে আসল কিনা দেখুন, আর বিনামূল্যে ফসলের ডাক্তার জানাবে ঠিক কী কিনবেন।',
               )}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -163,8 +163,8 @@ export default function Landing() {
         </h2>
         <p className="mt-3 max-w-2xl text-soil-700">
           {t(
-            'A wrong diagnosis leads to the wrong chemical. A fake pack does nothing at all. Fosholi fixes both in one app that works in Bangla.',
-            'ভুল রোগ নির্ণয়ে ভুল ওষুধ কেনা হয়। নকল প্যাক কোনো কাজই করে না। ফসলি বাংলায় এক অ্যাপেই দুটোর সমাধান দেয়।',
+            'A wrong diagnosis leads to the wrong chemical. A fake pack does nothing at all. Asol fixes both in one app that works in Bangla.',
+            'ভুল রোগ নির্ণয়ে ভুল ওষুধ কেনা হয়। নকল প্যাক কোনো কাজই করে না। “আসল” বাংলায় এক অ্যাপেই দুটোর সমাধান দেয়।',
           )}
         </p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">

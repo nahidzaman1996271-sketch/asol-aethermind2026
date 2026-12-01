@@ -4,7 +4,7 @@ import { useLang, useT } from '../lib/lang.jsx'
 
 export function Logo({ light = false, className = '' }) {
   return (
-    <Link to="/" className={`flex items-center gap-2 ${className}`} aria-label="Fosholi home">
+    <Link to="/" className={`flex items-center gap-2 ${className}`} aria-label="Asol home">
       <svg viewBox="0 0 64 64" className="h-8 w-8 shrink-0" aria-hidden="true">
         <rect width="64" height="64" rx="16" fill={light ? '#fef3c7' : '#14532d'} />
         <path d="M32 50V26" stroke={light ? '#14532d' : '#fef3c7'} strokeWidth="4" strokeLinecap="round" />
@@ -14,7 +14,7 @@ export function Logo({ light = false, className = '' }) {
         <path d="m42 46 3 3 5-6" stroke="#14532d" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span className={`text-lg font-extrabold tracking-tight ${light ? 'text-white' : 'text-leaf-900'}`}>
-        Fosholi <span className="bn font-semibold text-haldi-500">ফসলি</span>
+        Asol <span className="bn font-semibold text-haldi-500">আসল</span>
       </span>
     </Link>
   )
