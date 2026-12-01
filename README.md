@@ -157,6 +157,17 @@ None of the following exists in this repository yet. It will be built after the 
 - Pitch deck: [`CandyCrush_Aethermind2026_Deck.pdf`](CandyCrush_Aethermind2026_Deck.pdf)
 - Video script: [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md)
 
+### Round 1 submission commit
+
+| | |
+|---|---|
+| Team code | **AM26-0206** |
+| Git tag | [`round1-submission`](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/tree/round1-submission) |
+| Last content commit before the tag | [`72c7e1b`](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/commit/72c7e1b) ("Add team roles to README and deck") |
+| Full history | [All commits](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/commits/main) |
+
+The `round1-submission` tag marks the exact commit submitted for Round 1. It contains only the static frontend and documentation. Any commits after this tag were made later.
+
 ## License
 
 [MIT](LICENSE) © 2026 Team Candy Crush
