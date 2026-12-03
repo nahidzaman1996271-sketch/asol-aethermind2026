@@ -190,7 +190,7 @@ The two CC BY-SA photos (as modified here) are shared under the same CC BY-SA li
 |---|---|
 | Team code | **AM26-0206** |
 | Git tag | [`round1-submission`](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/tree/round1-submission) |
-| Last content commit before the tag | [`476f2c7`](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/commit/476f2c7) ("Simplify video script to plain spoken paragraphs per speaker") |
+| Last content commit before the tag | [`7b0634a`](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/commit/7b0634a) ("List all four registered members and full AI/tool disclosures") |
 | Full history | [All commits](https://github.com/nahidzaman1996271-sketch/asol-aethermind2026/commits/main) |
 
 The `round1-submission` tag marks the exact commit submitted for Round 1. It contains only the static frontend and documentation. Any commits after this tag were made later.
