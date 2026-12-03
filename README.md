@@ -121,10 +121,13 @@ None of the following exists in this repository yet. It will be built after the 
 
 | Tool | What it was used for |
 |---|---|
-| **Claude Code** (Anthropic, Claude Opus 5.5 model) | Idea research and web searches for statistics; writing the React/Tailwind frontend code; drafting the English and Bangla UI copy; drawing the flat SVG logo mark; a design clean-up pass that follows the open-source *unslop* guide (see below); writing this README, the pitch deck and the video script. |
+| **Claude Code** (Anthropic, Claude Opus 5.5 model) | Idea research and web searches for statistics; writing the React/Tailwind frontend code; drafting the English and Bangla UI copy; drawing the flat SVG logo mark; a design clean-up pass that follows the open-source *unslop* guide (see below); writing this README, the pitch deck and the video script; building the submitted 2:45 pitch video in HyperFrames (screen captures of the live prototype, motion graphics, captions timed to Nahid's narration) and normalising its audio loudness. |
+| **OpenAI Codex** | Helped edit the Round 1 pitch materials, and made an alternative 3:00 cut of the video (HyperFrames motion graphics, captions, and locally synthesised instrumental music) that was **not** the version submitted. |
+| **faster-whisper** (Whisper `small.en`, run locally) | Speech-to-text with word timings on Nahid's recording, used only to time the video's captions. Caption text is the team's own script. |
 
 **AI-generated images:**
 - The only AI-generated graphic is the small Asol logo mark and favicon: a flat SVG written by Claude Code.
+- The pitch video is not AI-generated footage: it shows real screens of the prototype, real photographs and Nahid's own voice. Its titles, diagrams and animations were written as code with AI help (Claude Code, HyperFrames). There is no background music in the submitted video.
 - All photos are real photographs by named photographers, listed under *Image credits* below. None of them is AI-generated.
 
 ## Image credits
@@ -154,6 +157,10 @@ The two CC BY-SA photos (as modified here) are shared under the same CC BY-SA li
 | [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) | CC BY 4.0 | Design guide followed for the UI clean-up (spacing, colour, type rules). No code from it is included |
 | [Wikimedia Commons](https://commons.wikimedia.org) | see *Image credits* | Source of the three photos |
 | [geoBoundaries](https://www.geoboundaries.org) | CC BY 3.0 IGO | District borders for the dashboard map, converted to static SVG |
+| [HyperFrames](https://hyperframes.heygen.com) (with GSAP) | Apache-2.0 (GSAP: GreenSock standard license) | Making and rendering the pitch video from HTML |
+| puppeteer-core | Apache-2.0 | Capturing screens of the live prototype for the video |
+| FFmpeg | LGPL/GPL | Measuring and normalising the video's audio |
+| Sound effects bundled with HyperFrames (from Pixabay) | Pixabay Content License | Click, whoosh and pop sounds in the video |
 | [oxlint](https://oxc.rs) | MIT | Linting |
 | [Vercel](https://vercel.com) and Vercel CLI | — | Static hosting |
 | Microsoft Edge (headless) | — | README screenshots and the deck PDF export |
@@ -167,11 +174,14 @@ The two CC BY-SA photos (as modified here) are shared under the same CC BY-SA li
 |---|---|
 | Nahid Ibn Zaman | Frontend & product |
 | Farhan Ishraq Ifti | Research & pitch |
+| S M Kaif | QA and testing |
+| Mobassher Mahmud Mejba | Market research |
 
 ## Submission materials
 
 - Live prototype: https://asol-bd.vercel.app
 - Pitch deck: [`CandyCrush_Aethermind2026_Deck.pdf`](CandyCrush_Aethermind2026_Deck.pdf)
+- Video pitch (2:45): https://youtu.be/ZSfjRD55zbk
 - Video script: [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md)
 
 ### Round 1 submission commit
